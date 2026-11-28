@@ -41,8 +41,9 @@ main .wrap{padding-block:32px 56px}
 .go{font-size:13px;font-weight:600;color:var(--link);white-space:nowrap}
 h3.minor{margin:20px 0 8px;font-size:16px}
 
-.contact{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;scroll-margin-top:90px}
+.contact{scroll-margin-top:90px}
 .contact p{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.contact .list+div:not(:empty){margin-top:14px}
 .btn.primary{background:var(--green);color:var(--surface);border:1px solid var(--green)}
 .soon{display:inline-block;font-weight:600;font-size:14px;color:var(--muted)}
 
@@ -71,6 +72,7 @@ h3.minor{margin:20px 0 8px;font-size:16px}
         <section class="contact" id="contact" aria-labelledby="contact-h">
           <h2 id="contact-h">Contact the board</h2>
           <p id="contact-text"></p>
+          <ul class="list" id="contact-email"></ul>
           <div id="contact-action"></div>
         </section>
 
@@ -108,9 +110,11 @@ h3.minor{margin:20px 0 8px;font-size:16px}
 
   var c = A.contact || {};
   $("contact-text").textContent = c.text || "";
+  if (c.email) $("contact-email").innerHTML = '<li><a href="mailto:'+esc(c.email)+'"><b>'+esc(c.email)+'</b><span class="go">Email →</span></a></li>';
+  else $("contact-email").remove();
   $("contact-action").innerHTML = c.link
     ? '<a class="btn primary" href="'+esc(link(c.link))+'" rel="noopener">'+esc(c.linkText||"Contact the board")+'</a>'
-    : '<span class="soon">Contact form coming soon</span>';
+    : (c.email ? '' : '<span class="soon">Contact form coming soon</span>');
 
   $("docs").innerHTML = (A.documents||[]).map(function(d){
     return '<li><a href="'+esc(link(d.link))+'" rel="noopener"><span><b>'+esc(d.title)+'</b>'+(d.note?'<small>'+esc(d.note)+'</small>':'')+'</span>'+

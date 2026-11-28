@@ -30,9 +30,11 @@ window.GNDA_ABOUT = {
   // "Submit an agenda item" button under Board meetings and elections.
   agenda: { link: "about/agenda/index.html", linkText: "Submit an agenda item" },
 
-  // Contact form. Paste the form's web address into link; until then it shows as "coming soon".
+  // Contact the board. email shows as a link that opens the visitor's email app.
+  // link (optional): a contact form's web address; if filled, a "Contact the board" button shows under the email.
   contact: {
-    text: "Questions, hosting the league at your bar, or sponsorships: send them to the board.",
+    text: "Questions, hosting the league at your bar, or sponsorships: email the board.",
+    email: "gndadarts@gmail.com",
     link: "",
     linkText: "Contact the board"
   },
