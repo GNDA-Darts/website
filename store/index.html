@@ -17,7 +17,7 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 main .wrap{padding-block:32px 56px}
 .lead{font-size:clamp(16px,1.9vw,18px);line-height:1.55;max-width:62ch;margin:0}
-/* Store: intro, then one card grid per group (league fees, sponsorships), then a coming-soon note. */
+/* Store: one card grid per group (league fees, sponsorships), then a coming-soon note. */
 .group{margin-top:32px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .item{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -38,7 +38,6 @@ main .wrap{padding-block:32px 56px}
 
 <main>
   <div class="wrap">
-    <p class="lead" id="intro"></p>
     <div id="groups"></div>
     <p class="soon" id="soon"></p>
   </div>
@@ -52,7 +51,6 @@ main .wrap{padding-block:32px 56px}
   function link(l){l=String(l||""); return /^https?:\/\//i.test(l) ? l : (l ? "../"+l.replace(/^\/+/,"") : "")}
   function linkify(t){ return esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(m,txt,url){ return '<a href="'+esc(link(url))+'">'+txt+'</a>'; }); }
   var S = window.GNDA_STORE || {};
-  $("intro").textContent = S.intro || "";
   $("groups").innerHTML = (S.groups||[]).map(function(g){
     return '<section class="group"><h2>'+esc(g.title)+'</h2><div class="grid">'+(g.items||[]).map(function(i){
       return '<div class="item"><h3>'+esc(i.name)+'</h3><div class="price">'+esc(i.price)+'</div><div class="unit">'+esc(i.unit||"")+'</div>'+

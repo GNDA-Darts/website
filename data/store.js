@@ -9,8 +9,6 @@
 
 window.GNDA_STORE = {
 
-  intro: "Pay league fees online.",
-
   groups: [
     { title: "League fees", items: [
       { name: "Bar session fee", price: "$30", unit: "per team, per session",
