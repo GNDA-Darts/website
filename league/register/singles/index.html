@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Singles registration · GNDA</title>
 <link rel="icon" type="image/png" href="../../../assets/favicon.png">
-<meta name="description" content="Register for the GNDA singles league.">
+<meta name="description" content="Register for the GNDA singles league and pay the buy-in online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
@@ -77,7 +77,8 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--green)}
 .chk.all{grid-column:1/-1;font-weight:700}
-.mock{margin:0 0 18px;padding:10px 14px;border-radius:8px;background:var(--sunk);color:var(--ink2);font-size:14px;font-weight:600}
+.chk small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.sum dd.zero{color:var(--muted);font-weight:500}
 @media (max-width:520px){ .checks{grid-template-columns:minmax(0,1fr)} }
 </style>
 </head>
@@ -86,84 +87,158 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)}
 <h1 class="sr">Register for the singles league</h1>
 
 <main>
-  <div class="wrap">
-    <p class="mock">Mockup: this form doesn't send anything yet.</p>
-    <p class="lead">Register for the <strong>Winter 2027</strong> singles session. Registration closes <strong>Sun, Jan 10</strong>; all group matches are due <strong>Sun, Mar 7</strong>.</p>
-    <p class="note">Divisions and groups are set after registration closes, by DartConnect 501 average. Prizes go to the top three in each group and depend on the number of players.</p>
-
-    <form class="layout" id="f" novalidate>
-      <div>
-        <section class="card">
-          <h2>You</h2>
-          <div class="fields">
-            <label>Name<input name="name" autocomplete="name" required></label>
-            <label>Name in DartConnect <span class="opt">(if different)</span><input name="dc"></label>
-            <label>Email<input type="email" name="email" autocomplete="email" required></label>
-            <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2>When can you usually play?</h2>
-          <p class="hint">Tap every time that usually works. We use this to suggest match times; you still confirm each date with your opponent.</p>
-          <div class="avail" id="avail"></div>
-        </section>
-
-        <section class="card">
-          <h2>Where can you play?</h2>
-          <p class="hint">GNDA bars you can get to. Matches can be played at any of them.</p>
-          <div class="checks" id="venues"></div>
-        </section>
-
-        <section class="card">
-          <h2>Membership and contact</h2>
-          <div class="checks" style="grid-template-columns:minmax(0,1fr)">
-            <label class="chk"><input type="checkbox" id="member"> I'm already a GNDA member for 2027</label>
-            <label class="chk"><input type="checkbox" checked> Share my phone and email with the players in my group, so we can set up matches</label>
-          </div>
-          <label style="margin-top:14px">Anything we should know? <span class="opt">(optional)</span><textarea name="notes"></textarea></label>
-        </section>
-      </div>
-
-      <aside class="card sum">
-        <h2>Summary</h2>
-        <dl>
-          <dt>Singles buy-in</dt><dd>$50</dd>
-          <dt id="mem-l">GNDA membership (2027)</dt><dd id="mem">$20</dd>
-        </dl>
-        <div class="total"><span>Total</span><strong id="tot">$70</strong></div>
-        <button class="btn primary" type="button">Continue to payment</button>
-        <p class="small">You'll pay securely with Square. Your division and group are emailed to you after registration closes.</p>
-      </aside>
-    </form>
+  <div class="wrap" id="app">
+    <p class="lead">Loading…</p>
   </div>
 </main>
-<script src="../../../data/venues.js"></script>
+<script src="../../../data/forms.js"></script>
 <script>
 (function(){
+  var F = window.GNDA_FORMS || {}, app = document.getElementById("app");
+  var C = { endpoint: F.endpoint, contact: F.contact || "gndadarts@gmail.com",
+    closedText: "Singles registration for the next session isn't open yet. Watch the home page for the announcement." };
+  var ANY = "Any GNDA bar", DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-  var days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-  var pre = {"Tuesday-e":1,"Thursday-e":1,"Saturday-a":1,"Sunday-a":1};   // mockup: a few boxes ticked
-  document.getElementById("avail").innerHTML =
-    '<span></span><span class="h">Afternoon<small>noon–5 pm</small></span><span class="h">Evening<small>5 pm–close</small></span>'+
-    days.map(function(d){
-      return '<span class="d">'+d+'</span>'+["a","e"].map(function(t){
-        var k=d+"-"+t;
-        return '<label class="slot"><input type="checkbox" name="avail" value="'+k+'"'+(pre[k]?" checked":"")+' aria-label="'+d+' '+(t==="a"?"afternoon":"evening")+'"><span>'+(pre[k]?"Free":"–")+'</span></label>';
+  function money(n){ n=Math.round(n*100)/100; return "$"+(n%1 ? n.toFixed(2) : String(n)); }
+  function get(params){
+    return fetch(C.endpoint + "?form=singles" + (params ? "&"+params : "")).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function testBanner(on){ return on ? '<p class="test">Test mode: payments go to Square\'s sandbox. No real money moves.</p>' : ""; }
+  function unavailable(text){
+    app.innerHTML = '<div class="status"><p class="lead">'+esc(text || C.closedText)+'</p><p class="note">Questions: <a href="mailto:'+esc(C.contact)+'">'+esc(C.contact)+'</a></p></div>';
+  }
+  if(!C.endpoint){ unavailable("Online singles registration isn't available yet."); return; }
+
+  var q = new URLSearchParams(location.search);
+  if(q.get("r") && q.get("k")) showStatus(q.get("r"), q.get("k"), 0);
+  else get("").then(function(cfg){ if(cfg.ok && cfg.open && cfg.memberYear && cfg.slots) showForm(cfg); else unavailable(); })
+              .catch(function(){ unavailable("The registration form couldn't load. Please try again in a few minutes."); });
+
+  // ---------- After paying: Square sends the player back here with ?r=S001&k=... ----------
+  function showStatus(id, key, tries){
+    get("action=status&r="+encodeURIComponent(id)+"&k="+encodeURIComponent(key)).then(function(s){
+      if(!s.ok){ unavailable("We couldn't find that registration. If you paid, check your email for Square's receipt and contact the board."); return; }
+      var mem = /^Paying now/.test(s.membership||"") ? ' Your GNDA membership is recorded too.' : '';
+      if(s.status==="Paid"){
+        app.innerHTML = testBanner(s.test)+'<div class="status"><h2>You\'re registered</h2><p><strong>'+esc(s.name)+'</strong> is registered for the '+esc(s.period)+' singles session ('+esc(s.amount)+' paid).'+mem+'</p>'+
+          '<p>A confirmation email is on its way. Divisions and groups are emailed after registration closes.</p>'+
+          '<a class="btn ghost" href="../../singles/index.html">Singles league</a></div>';
+      } else if(s.status==="Unpaid" && tries < 3){
+        app.innerHTML = testBanner(s.test)+'<div class="status"><h2>Checking your payment…</h2><p>This takes a few seconds.</p></div>';
+        setTimeout(function(){ showStatus(id, key, tries+1); }, 4000);
+      } else if(s.status==="Unpaid"){
+        app.innerHTML = testBanner(s.test)+'<div class="status"><h2>Payment not received yet</h2><p>Your registration for the '+esc(s.period)+' singles session ('+esc(s.amount)+') is saved, but we haven\'t seen the payment.</p>'+
+          '<p>If you just paid, it can take a few minutes: you\'ll get a confirmation email once it comes through. Otherwise, finish paying here:</p>'+
+          (s.pay ? '<a class="btn primary" href="'+esc(s.pay)+'">Pay '+esc(s.amount)+'</a>' : '')+'</div>';
+      } else {
+        unavailable("This registration is marked "+s.status.toLowerCase()+". Please contact the board.");
+      }
+    }).catch(function(){ unavailable("We couldn't check your payment just now. If you paid, you'll get a confirmation email shortly."); });
+  }
+
+  // ---------- The form ----------
+  function showForm(cfg){
+    var avail = '<span></span><span class="h">Afternoon<small>noon–5 pm</small></span><span class="h">Evening<small>5 pm–close</small></span>'+
+      DAYS.map(function(d){
+        return '<span class="d">'+d+'</span>'+["afternoon","evening"].map(function(t){
+          return '<label class="slot"><input type="checkbox" name="avail" value="'+d+' '+t+'" aria-label="'+d+' '+t+'"><span>–</span></label>';
+        }).join("");
       }).join("");
-    }).join("");
-  document.getElementById("avail").addEventListener("change", function(e){
-    if(e.target.name==="avail") e.target.nextElementSibling.textContent = e.target.checked ? "Free" : "–";
-  });
-  var V = ((window.GNDA_VENUES||{}).venues||[]).filter(function(v){return v.league});
-  document.getElementById("venues").innerHTML = '<label class="chk all"><input type="checkbox" id="anyv"> Any GNDA bar</label>'+
-    V.map(function(v,i){return '<label class="chk"><input type="checkbox" name="venue"'+(i<2?" checked":"")+'> '+esc(v.name)+'</label>'}).join("");
-  var m = document.getElementById("member");
-  m.addEventListener("change", function(){
-    document.getElementById("mem").textContent = m.checked ? "$0" : "$20";
-    document.getElementById("mem-l").textContent = m.checked ? "GNDA membership (have it)" : "GNDA membership (2027)";
-    document.getElementById("tot").textContent = m.checked ? "$50" : "$70";
-  });
+    var venues = '<label class="chk all"><input type="checkbox" id="anyv" name="venue" value="'+ANY+'"> '+ANY+'</label>'+
+      cfg.venues.map(function(v){ return '<label class="chk"><input type="checkbox" name="venue" value="'+esc(v)+'"> '+esc(v)+'</label>'; }).join("");
+
+    app.innerHTML = testBanner(cfg.test)+
+      '<p class="lead">Register for the <strong>'+esc(cfg.session)+'</strong> singles session: '+esc(money(cfg.fee))+' buy-in. You\'ll pay by card on Square\'s secure page.</p>'+
+      (cfg.note ? '<p class="note"><strong>'+esc(cfg.note)+'</strong></p>' : '')+
+      '<p class="note">Divisions and groups are set after registration closes, by DartConnect 501 average. Prizes go to the top three in each group and depend on the number of players.</p>'+
+      '<form class="layout" id="f" novalidate>'+
+        '<div>'+
+          '<div id="errs"></div>'+
+          '<section class="card" aria-labelledby="y-h"><h2 id="y-h">You</h2>'+
+            '<div class="fields">'+
+              '<label>Name<input name="name" maxlength="50" autocomplete="name" required></label>'+
+              '<label>Name in DartConnect <span class="opt">(if different)</span><input name="dc" maxlength="50" autocomplete="off"></label>'+
+              '<label>Email<input type="email" name="email" maxlength="100" autocomplete="email" required></label>'+
+              '<label>Phone<input type="tel" name="phone" maxlength="30" autocomplete="tel" required></label>'+
+            '</div></section>'+
+          '<section class="card" aria-labelledby="a-h"><h2 id="a-h">When can you usually play?</h2>'+
+            '<p class="hint">Tap every time that usually works. We use this to suggest match times; you still confirm each date with your opponent.</p>'+
+            '<div class="avail" id="avail">'+avail+'</div></section>'+
+          '<section class="card" aria-labelledby="v-h"><h2 id="v-h">Where can you play?</h2>'+
+            '<p class="hint">GNDA bars you can get to. Matches can be played at any of them.</p>'+
+            '<div class="checks" id="venues">'+venues+'</div></section>'+
+          '<section class="card" aria-labelledby="m-h"><h2 id="m-h">Membership and contact</h2>'+
+            '<div class="checks" style="grid-template-columns:minmax(0,1fr)">'+
+              '<label class="chk"><input type="checkbox" id="member" name="member"><span>I\'m already a GNDA member for '+esc(cfg.memberYear)+
+                '<small>Membership is '+esc(money(cfg.memberFee))+' a year (through December 31) and is paid once, not every session. If you haven\'t paid it for '+esc(cfg.memberYear)+', it\'s added to your total.</small></span></label>'+
+              '<label class="chk"><input type="checkbox" name="share" checked> Share my phone and email with the players in my group, so we can set up matches</label>'+
+            '</div>'+
+            '<label style="margin-top:14px">Anything we should know? <span class="opt">(optional)</span><textarea name="notes" maxlength="500"></textarea></label>'+
+            '<label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>'+
+          '</section>'+
+        '</div>'+
+        '<aside class="card sum" aria-labelledby="s-h"><h2 id="s-h">Summary</h2>'+
+          '<dl><dt>Singles buy-in ('+esc(cfg.session)+')</dt><dd>'+esc(money(cfg.fee))+'</dd>'+
+            '<dt id="mem-l">GNDA membership ('+esc(cfg.memberYear)+')</dt><dd id="mem">'+esc(money(cfg.memberFee))+'</dd></dl>'+
+          '<div class="total"><span>Total</span><strong id="tot">'+esc(money(cfg.fee+cfg.memberFee))+'</strong></div>'+
+          '<button class="btn primary" id="go" type="submit">Continue to payment</button>'+
+          '<p class="small">Your registration is saved, then you\'re taken to Square to pay. It\'s complete once payment goes through.</p>'+
+        '</aside>'+
+      '</form>';
+
+    var f = document.getElementById("f"), m = document.getElementById("member"), anyv = document.getElementById("anyv");
+    m.addEventListener("change", function(){
+      document.getElementById("mem").textContent = m.checked ? "$0" : money(cfg.memberFee);
+      document.getElementById("mem").className = m.checked ? "zero" : "";
+      document.getElementById("mem-l").textContent = m.checked ? "GNDA membership (already paid)" : "GNDA membership ("+cfg.memberYear+")";
+      document.getElementById("tot").textContent = money(cfg.fee + (m.checked ? 0 : cfg.memberFee));
+    });
+    document.getElementById("avail").addEventListener("change", function(e){
+      if(e.target.name==="avail") e.target.nextElementSibling.textContent = e.target.checked ? "Free" : "–";
+    });
+    document.getElementById("venues").addEventListener("change", function(e){
+      if(e.target === anyv && anyv.checked) f.querySelectorAll('input[name="venue"]').forEach(function(i){ if(i!==anyv) i.checked = false; });
+      else if(e.target !== anyv && e.target.checked) anyv.checked = false;
+    });
+    function checked(name){ return Array.prototype.map.call(f.querySelectorAll('input[name="'+name+'"]:checked'), function(i){ return i.value; }); }
+
+    function showErrors(list){
+      var box = document.getElementById("errs");
+      box.innerHTML = list.length ? '<div class="errors" role="alert" tabindex="-1"><strong>Please fix:</strong><ul>'+list.map(function(e){ return '<li>'+esc(e)+'</li>'; }).join("")+'</ul></div>' : "";
+      if(list.length){ box.firstChild.focus(); box.scrollIntoView({block:"start"}); }
+    }
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var errs = [];
+      Array.prototype.forEach.call(f.querySelectorAll("[required]"), function(el){
+        var bad = !el.value.trim() || (el.type==="email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+        el.setAttribute("aria-invalid", bad ? "true" : "false");
+        if(bad) errs.push((el.closest("label").firstChild.textContent||"A field")+" is missing or not valid.");
+      });
+      var av = checked("avail"), vs = checked("venue");
+      if(!av.length) errs.push("Choose at least one time you can usually play.");
+      if(!vs.length) errs.push("Choose at least one bar you can play at (or \""+ANY+"\").");
+      if(errs.length) return showErrors(errs);
+      showErrors([]);
+
+      var go = document.getElementById("go");
+      go.disabled = true; go.textContent = "Opening payment page…";
+      var data = { type:"singles", avail: av, venues: vs, member: m.checked, share: f.elements.share.checked,
+        returnTo: location.href.split(/[?#]/)[0] };
+      ["name","dc","email","phone","notes","website"].forEach(function(k){ data[k] = f.elements[k].value; });
+      fetch(C.endpoint, { method:"POST", body: JSON.stringify(data) })
+        .then(function(r){ return r.json(); })
+        .then(function(res){
+          if(res.ok && res.url){ location.href = res.url; return; }
+          showErrors(res.errors || ["Something went wrong. Please try again."]);
+          go.disabled = false; go.textContent = "Continue to payment";
+        })
+        .catch(function(){
+          showErrors(["Couldn't reach the registration system. Check your connection and try again."]);
+          go.disabled = false; go.textContent = "Continue to payment";
+        });
+    });
+  }
 })();
 </script>
 </body>
