@@ -9,27 +9,16 @@
 
 window.GNDA_STORE = {
 
-  intro: "Pay league fees, membership and sponsorships online.",
+  intro: "Pay league fees online.",
 
   groups: [
     { title: "League fees", items: [
-      { name: "Team session fee", price: "$20", unit: "per player, per session",
-        text: "Paid by the team captain when registering the team for each session. A full team of 6 is $120.",
-        link: "league/register/index.html", button: "Register and pay" },
-      { name: "Singles session fee", price: "$50", unit: "per player, per session",
-        text: "Paid when you register for a singles session. Prizes go to the top three in each group and depend on the number of players.",
-        link: "league/register/singles/index.html", button: "Register and pay" },
-      { name: "GNDA membership", price: "$20", unit: "per player, per year",
-        text: "Paid once a year and good through December 31 of the year you join. Includes membership in the Tennessee Darts Organization.",
-        link: "store/membership/index.html", button: "Pay membership" },
       { name: "Bar session fee", price: "$30", unit: "per team, per session",
         text: "Paid by host bars for each team that plays there.",
-        link: "https://www.nashvilledartleague.com/store/GNDA-Bar-Sponsor-Fee-p751283992" }
-    ]},
-    { title: "Sponsorships", items: [
-      { name: "Music City Classic board sponsorship", price: "$25", unit: "per board",
-        text: "Put your business or your name on a tournament board. Send your logo or info to gndadarts@gmail.com.",
-        link: "https://www.nashvilledartleague.com/store/MMCC-Board-Sponsorship-p560869165" }
+        link: "https://www.nashvilledartleague.com/store/GNDA-Bar-Sponsor-Fee-p751283992" },
+      { name: "Singles session fee", price: "$50", unit: "per player, per session",
+        text: "Paid when you register for a singles session. Session fees fund the prize pool.",
+        link: "league/register/singles/index.html", button: "Register and pay" }
     ]}
   ],
 

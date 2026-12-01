@@ -139,7 +139,7 @@ main .wrap{padding-block:20px 56px;display:grid;gap:44px}
   var sp = M.sponsorship || {};
   $("price").innerHTML = esc(sp.price||"")+'<small>per board</small>';
   $("spons").textContent = sp.text || "";
-  if(sp.link){ $("spons").insertAdjacentHTML("afterend", '<p><a class="btn primary" href="../'+esc(sp.link)+'">'+esc(sp.linkText||"Sponsor a board")+'</a></p>'); }
+  if(sp.link){ $("spons").insertAdjacentHTML("afterend", '<p><a class="btn primary" href="'+esc(/^(https?:|mailto:)/i.test(sp.link) ? sp.link : "../"+sp.link)+'">'+esc(sp.linkText||"Sponsor a board")+'</a></p>'); }
 
   // Last year's tournament
   var L = M.last || {};

@@ -15,11 +15,11 @@ window.GNDA_MCC = {
     note: "Dates, venue and the full event schedule will be posted here and on the GNDA Facebook page."
   },
 
-  // Board sponsorship (the item sold in the old Wix store).
+  // Board sponsorship. link: a web address, a page on this site, or a mailto: address (currently the GNDA email).
   sponsorship: {
     price: "$25",
     text: "Put your business or your name on a tournament board. Send your logo or info to gndadarts@gmail.com.",
-    link: "store/index.html", linkText: "Sponsor a board"
+    link: "mailto:gndadarts@gmail.com?subject=Music%20City%20Classic%20board%20sponsorship", linkText: "Email to sponsor a board"
   },
 
   // Last year's tournament, shown as a reference until the new details are out.

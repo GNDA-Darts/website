@@ -13,7 +13,7 @@ window.GNDA_LEAGUE = {
     team: {
       name: "Team league",
       register: ["Register a team", "league/register/index.html"],
-      joinNote: "Note: All players must have an active GNDA membership to participate. Not an active member? Join [here](store/index.html)!",
+      joinNote: "Note: All players must have an active GNDA membership to participate. Not an active member? Join [here](store/membership/index.html)!",
       items: [
         { title: "How to join",
           text: "Captains are responsible for registering the team. The team session fee is $20 per player and must be paid at the time of registration. The captain is also responsible for confirming that their home bar is available to host them before completing the registration." },
