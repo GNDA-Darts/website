@@ -62,9 +62,9 @@ window.GNDA_LEAGUE = {
       "Play at any GNDA bar, on any day and at any time both players agree on.",
       "It is ok to play ahead or behind the weekly schedule as long as all matches are completed before the league deadline."
     ]},
-    { title: "Standings and playoffs", items: [
-      "Division 1 is ranked by match wins; Divisions 2 and 3 by total legs won. Ties are broken by season three-dart average (3DA).",
-      "The top four in each group go to the playoffs: 1st plays 4th and 2nd plays 3rd. The winners play the final; the losers play for 3rd.",
+    { title: "Playoffs", items: [
+      "Prize money raised within division and is subject to the number of players in each division.",
+      "The top four in each division go to the playoffs: 1st plays 4th and 2nd plays 3rd. The winners play the final; the losers play for 3rd.",
       "Every playoff match is best of 9 legs in Division 1, best of 5 in Division 2 and best of 3 in Division 3."
     ]}
   ],
