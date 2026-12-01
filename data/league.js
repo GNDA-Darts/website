@@ -48,21 +48,19 @@ window.GNDA_LEAGUE = {
 
   // Singles rules page
   singlesDivisions: [
-    { division: "Division 1", match: "First to 11 legs.", ranked: "Match wins, then 3DA" },
-    { division: "Division 2", match: "Best of 11 legs. All 11 are played.", ranked: "Total legs won, then 3DA" },
-    { division: "Division 3", match: "Best of 9 legs. All 9 are played.", ranked: "Total legs won, then 3DA" }
+    { division: "Division 1", match: "First to 11 legs.", ranked: "Match wins" },
+    { division: "Division 2", match: "Best of 11 legs. All 11 are played.", ranked: "Total legs won" },
+    { division: "Division 3", match: "Best of 9 legs. All 9 are played.", ranked: "Total legs won" }
   ],
 
   // Singles rules page. Items marked "To be decided" are placeholders until the board settles them.
   singlesRules: [
     { title: "Matches", items: [
-      "All legs are 501. Cork for the first throw, then players alternate.",
+      "All legs are 501 with alternating player starts.",
+      "Winner of the cork starts the first leg.",
       "Every match is scored in DartConnect, under the GNDA singles league.",
-      "Play at any GNDA bar, on any day and at any time both players agree on."
-    ]},
-    { title: "Deadline", items: [
-      "Matches can be played in any order, ahead or behind, as long as every group match is finished by the session deadline.",
-      "Matches not played by the deadline: to be decided."
+      "Play at any GNDA bar, on any day and at any time both players agree on.",
+      "It is ok to play ahead or behind the weekly schedule as long as all matches are completed before the league deadline."
     ]},
     { title: "Standings and playoffs", items: [
       "Division 1 is ranked by match wins; Divisions 2 and 3 by total legs won. Ties are broken by season three-dart average (3DA).",
