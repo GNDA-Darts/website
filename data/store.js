@@ -16,7 +16,10 @@ window.GNDA_STORE = {
         link: "https://www.nashvilledartleague.com/store/GNDA-Bar-Sponsor-Fee-p751283992" },
       { name: "Singles session fee", price: "$50", unit: "per player, per session",
         text: "Paid when you register for a singles session. Session fees fund the prize pool.",
-        link: "league/register/singles/index.html", button: "Register and pay" }
+        link: "league/register/singles/index.html", button: "Register and pay" },
+      { name: "GNDA membership", price: "$20", unit: "per player, per year",
+        text: "Paid once a year and good through December 31. Includes membership in the Tennessee Darts Organization.",
+        link: "store/membership/index.html", button: "Pay membership" }
     ]}
   ],
 
