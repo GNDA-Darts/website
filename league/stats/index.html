@@ -286,8 +286,9 @@ function board(title, note, list, fmt){
     <span><button class="pname" data-player="${esc(x.p.id)}">${esc(x.p.player)}</button><span class="team">${esc(x.p.team)} · ${x.p.div}</span></span>
     <span class="lv">${fmt(x.v)}</span></div>`).join("") : `<div class="empty">None this season.</div>`}</div>`;
 }
+const LEADER_MIN_MATCHES = 5;   // leaderboard only: players must have played at least this many matches
 function topN(fn, n=5, filt=()=>true){
-  return D.players.filter(p => inDiv(p) && filt(p)).map(p => ({p, v:fn(p)})).filter(x => x.v > 0)
+  return D.players.filter(p => inDiv(p) && p.weeks >= LEADER_MIN_MATCHES && filt(p)).map(p => ({p, v:fn(p)})).filter(x => x.v > 0)
     .sort((a,b) => b.v - a.v).slice(0, n);
 }
 function renderLeaders(){
