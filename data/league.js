@@ -89,8 +89,7 @@ window.GNDA_LEAGUE = {
       "A forfeit is recorded as a full win for the opponent. In Division 1 that's an 11–0 match win. In Divisions 2 and 3 it's all the legs (11–0 or 9–0).",
       "Matches not played by the deadline must be explained to the board. If the board finds a player to be at fault, that player will be assigned a forfeit."
     ]},
-    { title: "Prizes, sportsmanship and disputes", items: [
-      "Prizes are paid on the day of the championships.",
+    { title: "Sportsmanship", items: [
       "GNDA sportsmanship rules apply at singles matches. Serious or repeated problems are handled by the board.",
       "Disputes: settle at the board if you can. If not, finish the match and email the board within 7 days; the board's decision is final."
     ]}
