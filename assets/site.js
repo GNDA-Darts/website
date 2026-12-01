@@ -34,7 +34,7 @@
     { label: "Singles", long: "Singles league", key: "singles", register: "league/register/singles/index.html", items: [
       ["Overview",    "league/index.html#singles",           "s-overview"],
       ["Standings",   "league/singles/index.html#standings", "s-standings"],
-      ["Matches",     "league/singles/index.html#matches",   "s-matches"],
+      ["Schedule",    "league/singles/index.html#schedule",  "s-matches"],
       ["Rules",       "league/singles/rules/index.html",     "s-rules"]
     ]}
   ];

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Singles · GNDA</title>
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
-<meta name="description" content="GNDA singles league standings and matches.">
+<meta name="description" content="GNDA singles league standings and schedule.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
@@ -33,10 +33,10 @@ main .wrap{padding-block:32px 56px}
   // The standings and match-grid layout from the mockup is in the site's history (commit db9d1ba) for when real results exist.
   var TEXT = {
     standings: "Singles standings will appear here once the first session begins.",
-    matches: "Each group's matches and results will appear here once the first session begins."
+    matches: "Each group's schedule and results will appear here once the first session begins."
   };
   function show(){
-    var view = location.hash==="#matches" ? "matches" : "standings";
+    var view = (location.hash==="#schedule" || location.hash==="#matches") ? "matches" : "standings";
     document.getElementById("soon").innerHTML = '<h2>Coming soon</h2><p>'+TEXT[view]+'</p>';
     if(window.GNDA && GNDA.setSub) GNDA.setSub(view==="matches" ? "s-matches" : "s-standings");
   }
