@@ -33,7 +33,7 @@ window.GNDA_LEAGUE = {
       joinNote: "Note: All players must have an active GNDA membership to participate. Not an active member? Join [here](store/index.html)!",
       // Short paragraph at the top of the singles overview. The division table and the rule cards below it come from
       // singlesDivisions and singlesRules (shared with the singles Rules page).
-      intro: "One-on-one 501, scored in DartConnect. You play everyone in your group at any GNDA bar, on a day and time you and your opponent agree on. There are three sessions a year: two in the first half of the year, then a summer break, and one in the fall.",
+      intro: "One-on-one 501, scored in DartConnect. You play everyone in your group at any GNDA bar, on a day and time you and your opponent agree on.",
       showRules: true,
       items: [
         { title: "How to join",

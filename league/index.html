@@ -31,7 +31,15 @@ main .wrap{padding-block:28px 56px}
 .divs th,.divs td{text-align:left;padding:9px 12px;border-top:1px solid var(--rule);vertical-align:top}
 .divs thead th{border-top:0;font:600 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
 .divs td:first-child{font-weight:700;white-space:nowrap}
-.intro{font-size:clamp(16px,1.9vw,18px);line-height:1.55;max-width:68ch;margin:0 0 22px}
+.intro{font-size:16px;line-height:1.55;color:var(--ink2);max-width:72ch;margin:0 0 28px}
+/* Singles overview: one type scale. Section headings like h2, card titles like h3, all text 16px. */
+.one .how li{padding:0;border:0}
+.one .how b{font:700 26px/1.05 var(--display);letter-spacing:.02em;margin:0 0 10px}
+.one .how p,.one .divs,.one .kcard ul{font-size:16px;line-height:1.55}
+.one .how p{margin:0}
+.one .how .act{margin:16px 0 12px}
+.one .divs td{padding:10px 14px}
+.one .kcard h3{margin:0 0 8px}
 .intro:empty{display:none}
 .sec{margin-top:40px}
 .sec:empty{display:none}
@@ -77,6 +85,7 @@ main .wrap{padding-block:28px 56px}
   function show(){
     var key = location.hash==="#singles" ? "singles" : "team", O = (L.overview||{})[key] || {};
     $("intro").innerHTML = O.intro ? linkify(O.intro) : "";
+    document.querySelector("main .wrap").classList.toggle("one", !!O.showRules);
     $("how").innerHTML = (O.items||[]).map(function(h){ return item(h, O); }).join("");
     // Singles: the division table and rule cards (same data as the singles Rules page)
     $("more").innerHTML = O.showRules ?
