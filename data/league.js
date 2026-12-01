@@ -31,17 +31,13 @@ window.GNDA_LEAGUE = {
       name: "Singles league",
       register: ["Register", "league/register/singles/index.html"],
       joinNote: "Note: All players must have an active GNDA membership to participate. Not an active member? Join [here](store/index.html)!",
+      // Short paragraph at the top of the singles overview. The division table and the rule cards below it come from
+      // singlesDivisions and singlesRules (shared with the singles Rules page).
+      intro: "One-on-one 501, scored in DartConnect. You play everyone in your group at any GNDA bar, on a day and time you and your opponent agree on. There are three sessions a year: two in the first half of the year, then a summer break, and one in the fall.",
+      showRules: true,
       items: [
         { title: "How to join",
-          text: "Players are responsible for registering themselves. The buy-in is $50 per player and must be paid at the time of registration. When you register, you tell us which afternoons and evenings usually work for you; you get a suggested schedule showing when you and each opponent are usually free, and each session starts with a mixer where players put their dates on the calendar." },
-        { title: "When and where",
-          text: "Any day, at any GNDA bar: you and your opponent pick the time and place. Matches can be played in any order, as long as all of them are finished by the session deadline." },
-        { title: "Format",
-          text: "One-on-one 501, scored in DartConnect. Division 1 plays first to 11 legs; Division 2 plays 11 legs, and Division 3 plays 9 legs. Rankings determined by match wins for Division 1 and total legs won in Divisions 2 and 3, with ties broken by three-dart average. Details are in the [rules](league/singles/rules/index.html)." },
-        { title: "Divisions and groups",
-          text: "Three divisions, placed by DartConnect 501 average. Each division is split into groups of up to 8 of similar overall strength, and you play everyone in your group once (7 matches in a group of 8). The top four in each group go to the playoffs, and prizes go to the top three; the amounts depend on the number of players." },
-        { title: "Sessions",
-          text: "Three a year: two in the first half of the year, then a summer break, and one in the fall. Dates to be announced." }
+          text: "Players are responsible for registering themselves. The buy-in is $50 per player and must be paid at the time of registration. When you register, you tell us which afternoons and evenings usually work for you; you get a suggested schedule showing when you and each opponent are usually free, and each session starts with a mixer where players put their dates on the calendar." }
       ]
     }
   },
