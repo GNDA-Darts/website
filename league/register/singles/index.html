@@ -66,6 +66,11 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--green)}
 .chk.all{grid-column:1/-1;font-weight:700}
+.q{border:0;margin:16px 0 0;padding:0;min-width:0}
+.q legend{font:600 14px/1.3 var(--body);color:var(--ink);padding:0;margin-bottom:8px}
+.radios{display:flex;gap:24px}
+.q .hint{margin:8px 0 0}
+.q #avg-wrap{margin-top:12px}
 .chk small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
 .sum dd.zero{color:var(--muted);font-weight:500}
 @media (max-width:520px){ .checks{grid-template-columns:minmax(0,1fr)} }
@@ -139,11 +144,17 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)}
           '<div id="errs"></div>'+
           '<section class="card" aria-labelledby="y-h"><h2 id="y-h">You</h2>'+
             '<div class="fields">'+
-              '<label>Name<input name="name" maxlength="50" autocomplete="name" required></label>'+
-              '<label>Name in DartConnect <span class="opt">(if different)</span><input name="dc" maxlength="50" autocomplete="off"></label>'+
+              '<label class="wide">Name<input name="name" maxlength="50" autocomplete="name" required></label>'+
               '<label>Email<input type="email" name="email" maxlength="100" autocomplete="email" required></label>'+
               '<label>Phone<input type="tel" name="phone" maxlength="30" autocomplete="tel" required></label>'+
-            '</div></section>'+
+            '</div>'+
+            '<fieldset class="q"><legend>Have you played in the GNDA team league?</legend>'+
+              '<div class="radios"><label class="chk"><input type="radio" name="played" value="yes"> Yes</label>'+
+              '<label class="chk"><input type="radio" name="played" value="no"> No</label></div>'+
+              '<p class="hint">We place players in divisions using their GNDA league stats.</p>'+
+              '<label id="avg-wrap" hidden>Roughly what\'s your 501 average? <span class="opt">(optional)</span>'+
+                '<input name="avg" inputmode="decimal" maxlength="6" placeholder="e.g. 45" style="max-width:160px"></label>'+
+            '</fieldset></section>'+
           '<section class="card" aria-labelledby="v-h"><h2 id="v-h">Where can you play?</h2>'+
             '<p class="hint">GNDA bars you can get to. You and each opponent pick the day, time and bar for your match.</p>'+
             '<div class="checks" id="venues">'+venues+'</div></section>'+
@@ -167,6 +178,9 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)}
       '</form>';
 
     var f = document.getElementById("f"), m = document.getElementById("member"), anyv = document.getElementById("anyv");
+    f.addEventListener("change", function(e){
+      if(e.target.name==="played") document.getElementById("avg-wrap").hidden = e.target.value!=="no";
+    });
     m.addEventListener("change", function(){
       document.getElementById("mem").textContent = m.checked ? "$0" : money(cfg.memberFee);
       document.getElementById("mem").className = m.checked ? "zero" : "";
@@ -193,6 +207,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)}
         if(bad) errs.push((el.closest("label").firstChild.textContent||"A field")+" is missing or not valid.");
       });
       var vs = checked("venue");
+      if(!checked("played").length) errs.push("Tell us whether you've played in the GNDA team league.");
       if(!vs.length) errs.push("Choose at least one bar you can play at (or \""+ANY+"\").");
       if(errs.length) return showErrors(errs);
       showErrors([]);
@@ -201,7 +216,8 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red)}
       go.disabled = true; go.textContent = "Opening payment page…";
       var data = { type:"singles", venues: vs, member: m.checked, share: f.elements.share.checked,
         returnTo: location.href.split(/[?#]/)[0] };
-      ["name","dc","email","phone","notes","website"].forEach(function(k){ data[k] = f.elements[k].value; });
+      ["name","email","phone","notes","website"].forEach(function(k){ data[k] = f.elements[k].value; });
+      data.played = (checked("played")[0]||""); data.avg = data.played==="no" ? f.elements.avg.value : "";
       fetch(C.endpoint, { method:"POST", body: JSON.stringify(data) })
         .then(function(r){ return r.json(); })
         .then(function(res){
