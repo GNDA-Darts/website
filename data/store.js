@@ -16,7 +16,7 @@ window.GNDA_STORE = {
       { name: "Team session fee", price: "$20", unit: "per player, per session",
         text: "Paid by the team captain when registering the team for each session. A full team of 6 is $120.",
         link: "league/register/index.html", button: "Register and pay" },
-      { name: "Singles league buy-in", price: "$50", unit: "per player, per session",
+      { name: "Singles session fee", price: "$50", unit: "per player, per session",
         text: "Paid when you register for a singles session. Prizes go to the top three in each group and depend on the number of players.",
         link: "league/register/singles/index.html", button: "Register and pay" },
       { name: "GNDA membership", price: "$20", unit: "per player, per year",

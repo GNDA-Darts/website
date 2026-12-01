@@ -30,14 +30,14 @@ window.GNDA_LEAGUE = {
     singles: {
       name: "Singles league",
       register: ["Register", "league/register/singles/index.html"],
-      joinNote: "Note: All players must have an active GNDA membership to participate. Not an active member? Join [here](store/index.html)!",
+      joinNote: "Not a member? Join [here](store/membership/index.html).",
       // Short paragraph at the top of the singles overview. The division table and the rule cards below it come from
       // singlesDivisions and singlesRules (shared with the singles Rules page).
       intro: "One-on-one 501, scored in DartConnect. You play everyone in your group at any GNDA bar, on a day and time you and your opponent agree on.",
       showRules: true,
       items: [
         { title: "How to join",
-          text: "Players are responsible for registering themselves. The buy-in is $50 per player and must be paid at the time of registration. When you register, you tell us which afternoons and evenings usually work for you; you get a suggested schedule showing when you and each opponent are usually free, and each session starts with a mixer where players put their dates on the calendar." }
+          text: "All players must have an active GNDA membership. The session fee is $50 per player and must be paid at the time of registration. Session fees fund the prize pool." }
       ]
     }
   },
