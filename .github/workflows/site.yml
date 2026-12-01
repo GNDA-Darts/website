@@ -57,6 +57,6 @@ jobs:
         env:
           SHEET_NOTIFY_URL: ${{ secrets.SHEET_NOTIFY_URL }}
           SHEET_NOTIFY_KEY: ${{ secrets.SHEET_NOTIFY_KEY }}
-          SITE_URL: https://gnda-darts.github.io/website/
+          SITE_URL: https://nashvilledartleague.com/
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node .github/scripts/notify.mjs
