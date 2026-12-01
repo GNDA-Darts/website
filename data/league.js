@@ -73,7 +73,7 @@ window.GNDA_LEAGUE = {
   // Singles Rules page: the rules cards (the overview's division table and "How it works" cards come from
   // singlesDivisions and singlesRules above).
   singlesPageRules: [
-    { title: "Setting up matches", items: [
+    { title: "Scheduling your matches", items: [
       "Once groups are posted, contact each opponent within a week to set a date, time and bar.",
       "Respond to a match request within 3 days.",
       "Matches can be rescheduled if both players agree.",
@@ -84,9 +84,6 @@ window.GNDA_LEAGUE = {
       "Matches are to be played consecutively. Scheduled breaks of up to 10 minutes can occur after legs 3, 7, 11, 15 and/or 19.",
       "A foot fault after a warning cancels that dart's score.",
       "Don't distract a player who is throwing."
-    ]},
-    { title: "Scoring and results", items: [
-      "Both players score in DartConnect under the GNDA singles league, and confirm the final result before leaving."
     ]},
     { title: "Forfeits", items: [
       "A forfeit is recorded as a full win for the opponent. In Division 1 that's an 11–0 match win. In Divisions 2 and 3 it's all the legs (11–0 or 9–0).",
