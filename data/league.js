@@ -70,6 +70,35 @@ window.GNDA_LEAGUE = {
     ]}
   ],
 
+  // Singles Rules page: the rules cards (the overview's division table and "How it works" cards come from
+  // singlesDivisions and singlesRules above).
+  singlesPageRules: [
+    { title: "Setting up matches", items: [
+      "Once groups are posted, contact each opponent within a week to set a date, time and bar.",
+      "Respond to a match request within 3 days.",
+      "Matches can be rescheduled if both players agree.",
+      "If an opponent doesn't respond after 2 documented attempts over 14 days, report it to the board, and the board can award a forfeit."
+    ]},
+    { title: "At the board", items: [
+      "Matches start within 15 minutes of the agreed time; after that, the waiting player may claim a forfeit (same grace as the team league).",
+      "Matches are to be played consecutively. Scheduled breaks of up to 10 minutes can occur after legs 3, 7, 11, 15 and/or 19.",
+      "A foot fault after a warning cancels that dart's score.",
+      "Don't distract a player who is throwing."
+    ]},
+    { title: "Scoring and results", items: [
+      "Both players score in DartConnect under the GNDA singles league, and confirm the final result before leaving."
+    ]},
+    { title: "Forfeits", items: [
+      "A forfeit is recorded as a full win for the opponent. In Division 1 that's an 11–0 match win. In Divisions 2 and 3 it's all the legs (11–0 or 9–0).",
+      "Matches not played by the deadline must be explained to the board. If the board finds a player to be at fault, that player will be assigned a forfeit."
+    ]},
+    { title: "Prizes, sportsmanship and disputes", items: [
+      "Prizes are paid on the day of the championships.",
+      "GNDA sportsmanship rules apply at singles matches. Serious or repeated problems are handled by the board.",
+      "Disputes: settle at the board if you can. If not, finish the match and email the board within 7 days; the board's decision is final."
+    ]}
+  ],
+
   // ---------- Sub list ----------
   subsIntro: "Players available to fill in when a team is short.",
   // Roster and sub rules, shown beside the sub list (from the Rules & By-Laws).
