@@ -69,7 +69,7 @@ window.GNDA_LEAGUE = {
     ]},
     { title: "Playoffs", items: [
       "Prizes go to the top three in each group. Prize money is raised within the division and depends on the number of players.",
-      "The top four in each division go to the playoffs: 1st plays 4th and 2nd plays 3rd. The winners play the final; the losers play for 3rd.",
+      "The top four in each group go to the playoffs: 1st plays 4th and 2nd plays 3rd. The winners play the final; the losers play for 3rd.",
       "Every playoff match is best of 9 legs in Division 1, best of 5 in Division 2 and best of 3 in Division 3."
     ]}
   ],
