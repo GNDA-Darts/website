@@ -47,6 +47,7 @@ window.GNDA_ABOUT = {
   // Board meeting minutes. Only the most recent one is shown (under Documents); keep older entries here as a record.
   //   link: a PDF in this site's files/ folder (e.g. "files/minutes-2026-08-17.pdf"), or a web address
   minutes: [
+    { date: "2026-10-19", link: "https://docs.google.com/document/d/1odo-DlimDWxz-tk2adpnyoYOcvy4UI6joZ76ZThBCYA/view" },
     { date: "2026-08-17", link: "https://www.nashvilledartleague.com/post/gnda-board-meeting-08-17-2026" },
     { date: "2026-07-21", link: "https://www.nashvilledartleague.com/post/gnda-board-meeting-07-21-2026-1" },
     { date: "2026-06-15", link: "https://www.nashvilledartleague.com/post/gnda-board-meeting-06-15-2026" }
