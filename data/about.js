@@ -30,11 +30,10 @@ window.GNDA_ABOUT = {
   // "Submit an agenda item" button under Board meetings and elections.
   agenda: { link: "about/agenda/index.html", linkText: "Submit an agenda item" },
 
-  // Contact the board. email shows as a link that opens the visitor's email app.
-  // link (optional): a contact form's web address; if filled, a "Contact the board" button shows under the email.
+  // Contact the board. [text](link) becomes a link; a mailto: link opens the visitor's email app.
+  // link (optional): a contact form's web address; if filled, a "Contact the board" button shows under the text.
   contact: {
-    text: "Questions, hosting the league at your bar, or sponsorships: email the board.",
-    email: "gndadarts@gmail.com",
+    text: "General inquiries can be sent to [gndadarts@gmail.com](mailto:gndadarts@gmail.com).",
     link: "",
     linkText: "Contact the board"
   },
@@ -45,7 +44,7 @@ window.GNDA_ABOUT = {
       link: "files/GNDA_Bylaws.pdf" }
   ],
 
-  // Board meeting minutes, newest first.
+  // Board meeting minutes. Only the most recent one is shown (under Documents); keep older entries here as a record.
   //   link: a PDF in this site's files/ folder (e.g. "files/minutes-2026-08-17.pdf"), or a web address
   minutes: [
     { date: "2026-08-17", link: "https://www.nashvilledartleague.com/post/gnda-board-meeting-08-17-2026" },

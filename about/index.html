@@ -34,16 +34,15 @@ main .wrap{padding-block:32px 56px}
 
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .list li{border-bottom:1px solid var(--rule)}
-.list a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 2px;text-decoration:none;color:var(--ink)}
-.list a:hover b{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
-.list b{font-weight:700;font-size:15px}
-.list small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
-.go{font-size:13px;font-weight:600;color:var(--link);white-space:nowrap}
-h3.minor{margin:20px 0 8px;font-size:16px}
+.list li{padding:11px 2px}
+.list a{font-weight:700;font-size:16px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.list a:hover{text-decoration-thickness:2px}
+.list small{display:block;font-size:14px;color:var(--muted);margin-top:3px}
 
 .contact{scroll-margin-top:90px}
-.contact p{margin:0 0 12px;color:var(--ink2);font-size:15px}
-.contact .list+div:not(:empty){margin-top:14px}
+.contact p{margin:0;color:var(--ink2);font-size:16px}
+.contact p a{font-weight:600}
+#contact-action:not(:empty){margin-top:14px}
 .btn.primary{background:var(--green);color:var(--surface);border:1px solid var(--green)}
 .soon{display:inline-block;font-weight:600;font-size:14px;color:var(--muted)}
 
@@ -72,15 +71,12 @@ h3.minor{margin:20px 0 8px;font-size:16px}
         <section class="contact" id="contact" aria-labelledby="contact-h">
           <h2 id="contact-h">Contact the board</h2>
           <p id="contact-text"></p>
-          <ul class="list" id="contact-email"></ul>
           <div id="contact-action"></div>
         </section>
 
         <section aria-labelledby="docs-h">
           <h2 id="docs-h">Documents</h2>
           <ul class="list" id="docs"></ul>
-          <h3 class="minor" id="minutes">Meeting minutes</h3>
-          <ul class="list" id="mins"></ul>
         </section>
       </div>
     </div>
@@ -97,7 +93,7 @@ h3.minor{margin:20px 0 8px;font-size:16px}
   function $(id){return document.getElementById(id)}
   function link(l){l=String(l||""); return /^https?:\/\//i.test(l) ? l : (l ? "../"+l : "")}
   function longDate(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?MON[+m[2]-1]+" "+(+m[3])+", "+m[1]:esc(s)}
-  function isPdf(l){return /\.pdf($|\?)/i.test(l||"")}
+  function linkify(t){ return esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function(m,txt,url){ return '<a href="'+(/^mailto:/i.test(url)?esc(url):esc(link(url)))+'">'+txt+'</a>'; }); }
 
   $("board-h").textContent = A.boardTitle || "Board of Directors";
   $("board").innerHTML = (A.board||[]).map(function(p){
@@ -109,21 +105,17 @@ h3.minor{margin:20px 0 8px;font-size:16px}
   if (A.agenda && A.agenda.link) $("agenda").innerHTML = '<a class="btn primary" href="'+esc(link(A.agenda.link))+'">'+esc(A.agenda.linkText||"Submit an agenda item")+'</a>';
 
   var c = A.contact || {};
-  $("contact-text").textContent = c.text || "";
-  if (c.email) $("contact-email").innerHTML = '<li><a href="mailto:'+esc(c.email)+'"><b>'+esc(c.email)+'</b><span class="go">Email →</span></a></li>';
-  else $("contact-email").remove();
+  $("contact-text").innerHTML = linkify(c.text || "");
   $("contact-action").innerHTML = c.link
-    ? '<a class="btn primary" href="'+esc(link(c.link))+'" rel="noopener">'+esc(c.linkText||"Contact the board")+'</a>'
-    : (c.email ? '' : '<span class="soon">Contact form coming soon</span>');
+    ? '<a class="btn primary" href="'+esc(link(c.link))+'" rel="noopener">'+esc(c.linkText||"Contact the board")+'</a>' : '';
 
-  $("docs").innerHTML = (A.documents||[]).map(function(d){
-    return '<li><a href="'+esc(link(d.link))+'" rel="noopener"><span><b>'+esc(d.title)+'</b>'+(d.note?'<small>'+esc(d.note)+'</small>':'')+'</span>'+
-      '<span class="go">'+(isPdf(d.link)?"PDF":"Open")+' →</span></a></li>';
-  }).join("") || '<li><p class="empty">Documents coming soon.</p></li>';
-
-  $("mins").innerHTML = (A.minutes||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).map(function(m){
-    return '<li><a href="'+esc(link(m.link))+'" rel="noopener"><b>'+longDate(m.date)+'</b><span class="go">Read →</span></a></li>';
-  }).join("") || '<li><p class="empty">No minutes posted yet.</p></li>';
+  // Documents: the standing documents, then the most recent meeting minutes. Each title is the link.
+  var latest = (A.minutes||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))})[0];
+  var docs = (A.documents||[]).map(function(d){
+    return '<li><a href="'+esc(link(d.link))+'" rel="noopener">'+esc(d.title)+'</a>'+(d.note?'<small>'+esc(d.note)+'</small>':'')+'</li>';
+  });
+  if (latest) docs.push('<li id="minutes"><a href="'+esc(link(latest.link))+'" rel="noopener">Board meeting minutes</a><small>Most recent meeting: '+longDate(latest.date)+'</small></li>');
+  $("docs").innerHTML = docs.join("") || '<li><p class="empty">Documents coming soon.</p></li>';
 })();
 </script>
 </body>
