@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Singles rules · GNDA</title>
 <link rel="icon" type="image/png" href="../../../assets/favicon.png">
-<meta name="description" content="GNDA singles league rules: division format, match rules, standings and playoffs.">
+<meta name="description" content="GNDA singles league rules: division format, groups, match rules and playoffs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
@@ -45,7 +45,6 @@ main .wrap{padding-block:32px 56px}
     <h2>Division format</h2>
     <table class="divs"><thead><tr><th>Division</th><th>Match</th><th>Standings by</th></tr></thead><tbody id="divs"></tbody></table>
     <section class="sec"><h2>Key rules</h2><div class="kgrid" id="rules"></div></section>
-    <section class="sec"><h2>Prizes</h2><p class="lead2" id="prizes"></p></section>
   </div>
 </main>
 <script src="../../../data/league.js"></script>
@@ -57,7 +56,6 @@ main .wrap{padding-block:32px 56px}
   document.getElementById("rules").innerHTML = (L.singlesRules||[]).map(function(k){
     return '<div class="kcard"><h3>'+esc(k.title)+'</h3><ul>'+k.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join("")+'</ul></div>';
   }).join("");
-  document.getElementById("prizes").textContent = L.singlesPrizes || "";
 })();
 </script>
 </body>

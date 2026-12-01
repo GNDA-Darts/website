@@ -55,6 +55,11 @@ window.GNDA_LEAGUE = {
 
   // Singles rules page. Items marked "To be decided" are placeholders until the board settles them.
   singlesRules: [
+    { title: "Divisions and groups", items: [
+      "Players are placed in three divisions by DartConnect 501 average, after registration closes.",
+      "Each division is split into groups of up to 8 players of similar overall strength.",
+      "You play everyone in your group once (7 matches in a group of 8)."
+    ]},
     { title: "Matches", items: [
       "All legs are 501 with alternating player starts.",
       "Winner of the cork starts the first leg.",
@@ -63,12 +68,11 @@ window.GNDA_LEAGUE = {
       "It is ok to play ahead or behind the weekly schedule as long as all matches are completed before the league deadline."
     ]},
     { title: "Playoffs", items: [
-      "Prize money raised within division and is subject to the number of players in each division.",
+      "Prizes go to the top three in each group. Prize money is raised within the division and depends on the number of players.",
       "The top four in each division go to the playoffs: 1st plays 4th and 2nd plays 3rd. The winners play the final; the losers play for 3rd.",
       "Every playoff match is best of 9 legs in Division 1, best of 5 in Division 2 and best of 3 in Division 3."
     ]}
   ],
-  singlesPrizes: "Prizes go to the top three in each group. The amounts depend on the number of players in the group and are announced once groups are set.",
 
   // ---------- Sub list ----------
   subsIntro: "Players available to fill in when a team is short.",
