@@ -1,10 +1,9 @@
 // Store page content.
 // Edit this file to update the store; the page itself never needs to change.
 //
-// Each item's "link" is where its Pay button goes ("button" changes the button's wording; default "Pay online"). For now these point to the
-// matching items in the old Wix store. When Stripe or Square is set up, replace
-// each link with that item's payment link. Leave link empty ("") to show the
-// item without a button.
+// Each item's "link" is where its button goes ("button" changes the button's wording; default "Pay online").
+// Leave link empty ("") to show the item without a button.
+// The bar session fee is not sold here: the board invoices host bars once it knows how many teams each one hosts.
 // Keep the commas between entries.
 
 window.GNDA_STORE = {
@@ -19,10 +18,7 @@ window.GNDA_STORE = {
         link: "league/register/singles/index.html", button: "Register and pay" },
       { name: "GNDA membership", price: "$20", unit: "per player, per year",
         text: "Paid once a year and good through December 31. Includes membership in the Tennessee Darts Organization.",
-        link: "store/membership/index.html", button: "Pay membership" },
-      { name: "Bar session fee", price: "$30", unit: "per team, per session",
-        text: "Paid by host bars for each team that plays there.",
-        link: "https://www.nashvilledartleague.com/store/GNDA-Bar-Sponsor-Fee-p751283992" }
+        link: "store/membership/index.html", button: "Pay membership" }
     ]}
   ],
 
