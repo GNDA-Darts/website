@@ -29,6 +29,46 @@
    ],
    "matches": 96,
    "updated": "2026-05-21"
+  },
+  {
+   "slug": "2025-fall",
+   "label": "Fall 2025",
+   "sort": [
+    2025,
+    4
+   ],
+   "matches": 95,
+   "updated": "2026-05-21"
+  },
+  {
+   "slug": "2025-summer",
+   "label": "Summer 2025",
+   "sort": [
+    2025,
+    3
+   ],
+   "matches": 94,
+   "updated": "2026-05-22"
+  },
+  {
+   "slug": "2025-winter",
+   "label": "Winter 2025",
+   "sort": [
+    2025,
+    1
+   ],
+   "matches": 119,
+   "updated": "2026-05-22"
+  },
+  {
+   "slug": "2024-fall",
+   "label": "Fall 2024",
+   "sort": [
+    2024,
+    4
+   ],
+   "matches": 126,
+   "updated": "2026-05-23"
   }
  ]
 }
