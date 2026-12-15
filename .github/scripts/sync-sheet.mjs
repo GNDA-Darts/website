@@ -167,13 +167,30 @@ const CONVERT = {
   },
 
   'Venues'(rows) {
+    // Weekly blind draws live on this tab too: "Blind draw days" (e.g. "Friday, Saturday"),
+    // "Blind draw time" and optional "Blind draw notes". Blank days = no weekly draw.
     const problems = [], data = [];
-    for (const { row, v } of table(rows, ['Name', 'Neighborhood', 'Address', 'League venue'])) {
+    for (const { row, v } of table(rows, ['Name', 'Address', 'League venue'])) {
       if (!v['Name']) { problems.push(`Venues row ${row}: no name; skipped.`); continue; }
+      const at = `Venues row ${row} ("${v['Name']}")`;
       const x = { name: v['Name'] };
       if (yes(v['League venue'])) x.league = true;
-      if (v['Neighborhood']) x.area = v['Neighborhood'];
+      if (v['Neighborhood']) x.area = v['Neighborhood'];   // optional column
       if (v['Address']) x.address = v['Address'];
+      const daysText = v['Blind draw days'] || '';
+      if (daysText) {
+        const days = [], bad = [];
+        for (const part of daysText.split(/\s*(?:,|&|\/|\band\b)\s*/i).filter(Boolean)) {
+          const d = DAYS.find(n => n.toLowerCase().startsWith(part.toLowerCase().replace(/\.$/, '').slice(0, 3)) && part.length >= 3);
+          if (d) { if (!days.includes(d)) days.push(d); } else bad.push(part);
+        }
+        if (bad.length) problems.push(`${at}: Blind draw days "${bad.join(', ')}" not a weekday; left off.`);
+        if (days.length && !v['Blind draw time']) problems.push(`${at}: has blind draw days but no Blind draw time; blind draw left off.`);
+        else if (days.length) {
+          x.blindDraw = { days: days.sort((a, b) => DAYS.indexOf(a) - DAYS.indexOf(b)), time: time(v['Blind draw time']) };
+          if (v['Blind draw notes']) x.blindDraw.notes = v['Blind draw notes'];
+        }
+      }
       data.push(x);
     }
     if (!data.length) throw new Error('no venues listed');
@@ -242,8 +259,19 @@ function build(tabs) {
   const sec = k => (S[k] = S[k] || {});
   if (t['Events']) sec('home').events = t['Events'];
   if (t['Announcements']) sec('home').announcements = t['Announcements'];
-  if (t['Blind draws']) sec('venues').blindDraws = t['Blind draws'];
-  if (t['Venues']) sec('venues').venues = t['Venues'];
+  if (t['Venues']) {
+    // Blind draws come from the Venues tab's blind draw columns; the old Blind draws tab is only used
+    // while no venue has any filled in.
+    const fromVenues = [];
+    for (const v of t['Venues']) if (v.blindDraw) for (const day of v.blindDraw.days) {
+      const d = { day, time: v.blindDraw.time, venue: v.name };
+      if (v.blindDraw.notes) d.notes = v.blindDraw.notes;
+      fromVenues.push(d);
+    }
+    if (fromVenues.length) sec('venues').blindDraws = fromVenues;
+    sec('venues').venues = t['Venues'].map(({ blindDraw, ...v }) => v);
+  }
+  if (t['Blind draws'] && !(S.venues && S.venues.blindDraws)) sec('venues').blindDraws = t['Blind draws'];
   if (t['Board']) sec('about').board = t['Board'];
   if (t['Hall of fame']) sec('mcc').hallOfFame = t['Hall of fame'];
   if (t['Sub list']) sec('league').subs = t['Sub list'];
@@ -302,6 +330,7 @@ const LABEL = {
 function describe(tab, before, after) {
   if (JSON.stringify(before) === JSON.stringify(after)) return null;
   if (before === undefined) return `${tab}: now from the Sheet.`;
+  if (after === undefined) return `${tab}: no longer used.`;
   if (tab === 'Settings') {
     const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(k => before[k] !== after[k] && k !== 'Last published');
     return keys.length ? `Settings: changed ${keys.join(', ')}.` : null;
@@ -347,7 +376,10 @@ try { state = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch {}
 state.fails = state.fails || {};
 
 const tabs = {}, problems = [], failed = [];
-for (const name of Object.keys(TABS)) {
+const ORDER = ['Venues', ...Object.keys(TABS).filter(n => n !== 'Venues')];
+const venuesHaveDraws = () => (tabs['Venues'] || []).some(v => v.blindDraw);
+for (const name of ORDER) {
+  if (name === 'Blind draws' && venuesHaveDraws()) { state.fails[name] = 0; continue; }   // old tab retired
   let text = null;
   try { text = await fetchTab(name); }
   catch (err) {                                                 // download trouble: usually passes, so wait a few runs

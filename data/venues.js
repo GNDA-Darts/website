@@ -26,7 +26,8 @@ window.GNDA_VENUES = {
     { name: "Mickey's Tavern",              area: "East Nashville",                  address: "2907 Gallatin Pike, Nashville, TN 37216" }
   ],
 
-  // Weekly blind draws. Shown in day order, starting from today.
+  // Weekly blind draws. Shown in day order, starting from today. Normally these come from the Sheet's Venues tab (Blind draw days / time / notes
+  // columns); this list is only the fallback.
   //   day:    Monday ... Sunday
   //   time:   as it should appear, e.g. "7:30 pm"
   //   venue:  same spelling as in the venues list above (the address comes from there)
