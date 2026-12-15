@@ -71,7 +71,7 @@ section+section{margin-top:36px}
 
   function card(v){
     var n = nights[String(v.name).toLowerCase()];
-    return '<li class="bar"><span class="area">'+esc(v.area||"")+'</span><b>'+esc(v.name)+'</b>'+
+    return '<li class="bar">'+(v.area?'<span class="area">'+esc(v.area)+'</span>':'')+'<b>'+esc(v.name)+'</b>'+
       (v.address?'<a href="'+mapLink(v.name,v.address)+'" rel="noopener">'+esc(v.address)+'</a>':'')+
       (n?'<span class="bd">Blind draw '+esc(n.join(", "))+'</span>':'')+'</li>';
   }

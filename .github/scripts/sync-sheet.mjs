@@ -168,11 +168,11 @@ const CONVERT = {
 
   'Venues'(rows) {
     const problems = [], data = [];
-    for (const { row, v } of table(rows, ['Name', 'Neighborhood', 'Address', 'League venue'])) {
+    for (const { row, v } of table(rows, ['Name', 'Address', 'League venue'])) {
       if (!v['Name']) { problems.push(`Venues row ${row}: no name; skipped.`); continue; }
       const x = { name: v['Name'] };
       if (yes(v['League venue'])) x.league = true;
-      if (v['Neighborhood']) x.area = v['Neighborhood'];
+      if (v['Neighborhood']) x.area = v['Neighborhood'];   // optional column
       if (v['Address']) x.address = v['Address'];
       data.push(x);
     }
