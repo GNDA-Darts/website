@@ -31,6 +31,7 @@ const TABS = {
   'Board': 1337314146,
   'Hall of fame': 1980104400,
   'Settings': 1891239368,
+  'Sub list': 527845019,
 };
 const FAILS_BEFORE_EMAIL = 3;   // hourly runs: a tab must fail 3 times in a row before anyone is emailed
 
@@ -210,6 +211,18 @@ const CONVERT = {
     return { data, problems };
   },
 
+  'Sub list'(rows) {
+    const problems = [], data = [];
+    for (const { row, v } of table(rows, ['Name', 'Lowest division'])) {
+      const at = `Sub list row ${row}${v['Name'] ? ` ("${v['Name']}")` : ''}`;
+      if (!v['Name']) { problems.push(`${at}: no name; skipped.`); continue; }
+      const division = v['Lowest division'].toUpperCase();
+      if (!/^[A-E]$/.test(division)) { problems.push(`${at}: Lowest division "${v['Lowest division']}" should be A, B, C, D or E; skipped.`); continue; }
+      data.push({ name: v['Name'], division });
+    }
+    return { data, problems };
+  },
+
   'Settings'(rows) {
     const problems = [], data = {};
     for (const { v } of table(rows, ['Key', 'Value'])) if (v['Key'] !== 'Last published') data[v['Key']] = v['Value'];
@@ -233,6 +246,7 @@ function build(tabs) {
   if (t['Venues']) sec('venues').venues = t['Venues'];
   if (t['Board']) sec('about').board = t['Board'];
   if (t['Hall of fame']) sec('mcc').hallOfFame = t['Hall of fame'];
+  if (t['Sub list']) sec('league').subs = t['Sub list'];
   const st = t['Settings'];
   if (st) {
     const has = k => Object.prototype.hasOwnProperty.call(st, k);
@@ -254,6 +268,7 @@ const APPLY = `(function (S) {
   put(window.GNDA_VENUES, S.venues);
   put(window.GNDA_MCC, S.mcc);
   put(window.GNDA_STORE, S.store);
+  put(window.GNDA_LEAGUE, S.league);
   if (A && S.about) {
     if (S.about.board) A.board = S.about.board;
     if (S.about.boardTitle !== undefined) A.boardTitle = S.about.boardTitle;
@@ -281,6 +296,7 @@ function readPrevious() {
 const LABEL = {
   'Events': e => e.title, 'Announcements': a => a.title, 'Blind draws': d => `${d.day} ${d.venue}`,
   'Venues': v => v.name, 'Board': b => `${b.role}: ${b.name}`, 'Hall of fame': y => String(y.year),
+  'Sub list': s => s.name,
 };
 
 function describe(tab, before, after) {
