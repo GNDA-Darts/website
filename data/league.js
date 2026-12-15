@@ -1,5 +1,6 @@
 // League pages content: Overview, Sub list and Rules.
 // Edit this file to update those pages; the pages themselves never need to change.
+// The sub list itself comes from the Sheet's Sub list tab (data/sheet.js); the list below is only a fallback.
 // Keep the commas between entries.
 
 window.GNDA_LEAGUE = {
