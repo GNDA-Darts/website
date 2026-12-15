@@ -27,6 +27,8 @@ window.GNDA_VENUES = {
   ],
 
   // Weekly blind draws. Shown in day order, starting from today.
+  // Weekly blind draws. Normally these come from the Sheet's Venues tab (Blind draw days / time / notes
+  // columns); this list is only the fallback.
   //   day:    Monday ... Sunday
   //   time:   as it should appear, e.g. "7:30 pm"
   //   venue:  same spelling as in the venues list above (the address comes from there)
